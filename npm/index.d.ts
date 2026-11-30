@@ -25,8 +25,19 @@ declare module '@apiverve/qrcodereader' {
 
 
   interface QRCodeReaderData {
-      text:     null | string;
-      location: Location;
+      text:        null | string;
+      location:    Location;
+      payloadType: null | string;
+      parsed:      null;
+      codeCount:   number | null;
+      codes:       Code[];
+  }
+  
+  interface Code {
+      text:        null | string;
+      location:    Location;
+      payloadType: null | string;
+      parsed:      null;
   }
   
   interface Location {
