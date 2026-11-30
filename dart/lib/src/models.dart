@@ -58,15 +58,27 @@ class PremiumInfo {
 class QrcodereaderData {
   String? text;
   QrcodereaderDataLocation? location;
+  String? payloadType;
+  dynamic parsed;
+  num? codeCount;
+  List<QrcodereaderDataCodesItem>? codes;
 
   QrcodereaderData({
     this.text,
     this.location,
+    this.payloadType,
+    this.parsed,
+    this.codeCount,
+    this.codes,
   });
 
   factory QrcodereaderData.fromJson(Map<String, dynamic> json) => QrcodereaderData(
       text: json['text'],
       location: json['location'] != null ? QrcodereaderDataLocation.fromJson(json['location']) : null,
+      payloadType: json['payloadType'],
+      parsed: json['parsed'],
+      codeCount: json['codeCount'],
+      codes: (json['codes'] as List?)?.map((e) => QrcodereaderDataCodesItem.fromJson(e)).toList(),
     );
 }
 
@@ -146,6 +158,108 @@ class QrcodereaderDataLocationBottomright {
   });
 
   factory QrcodereaderDataLocationBottomright.fromJson(Map<String, dynamic> json) => QrcodereaderDataLocationBottomright(
+      x: json['x'],
+      y: json['y'],
+    );
+}
+
+class QrcodereaderDataCodesItem {
+  String? text;
+  QrcodereaderDataCodesItemLocation? location;
+  String? payloadType;
+  dynamic parsed;
+
+  QrcodereaderDataCodesItem({
+    this.text,
+    this.location,
+    this.payloadType,
+    this.parsed,
+  });
+
+  factory QrcodereaderDataCodesItem.fromJson(Map<String, dynamic> json) => QrcodereaderDataCodesItem(
+      text: json['text'],
+      location: json['location'] != null ? QrcodereaderDataCodesItemLocation.fromJson(json['location']) : null,
+      payloadType: json['payloadType'],
+      parsed: json['parsed'],
+    );
+}
+
+class QrcodereaderDataCodesItemLocation {
+  QrcodereaderDataCodesItemLocationTopleft? topLeft;
+  QrcodereaderDataCodesItemLocationTopright? topRight;
+  QrcodereaderDataCodesItemLocationBottomleft? bottomLeft;
+  QrcodereaderDataCodesItemLocationBottomright? bottomRight;
+
+  QrcodereaderDataCodesItemLocation({
+    this.topLeft,
+    this.topRight,
+    this.bottomLeft,
+    this.bottomRight,
+  });
+
+  factory QrcodereaderDataCodesItemLocation.fromJson(Map<String, dynamic> json) => QrcodereaderDataCodesItemLocation(
+      topLeft: json['topLeft'] != null ? QrcodereaderDataCodesItemLocationTopleft.fromJson(json['topLeft']) : null,
+      topRight: json['topRight'] != null ? QrcodereaderDataCodesItemLocationTopright.fromJson(json['topRight']) : null,
+      bottomLeft: json['bottomLeft'] != null ? QrcodereaderDataCodesItemLocationBottomleft.fromJson(json['bottomLeft']) : null,
+      bottomRight: json['bottomRight'] != null ? QrcodereaderDataCodesItemLocationBottomright.fromJson(json['bottomRight']) : null,
+    );
+}
+
+class QrcodereaderDataCodesItemLocationTopleft {
+  num? x;
+  num? y;
+
+  QrcodereaderDataCodesItemLocationTopleft({
+    this.x,
+    this.y,
+  });
+
+  factory QrcodereaderDataCodesItemLocationTopleft.fromJson(Map<String, dynamic> json) => QrcodereaderDataCodesItemLocationTopleft(
+      x: json['x'],
+      y: json['y'],
+    );
+}
+
+class QrcodereaderDataCodesItemLocationTopright {
+  num? x;
+  num? y;
+
+  QrcodereaderDataCodesItemLocationTopright({
+    this.x,
+    this.y,
+  });
+
+  factory QrcodereaderDataCodesItemLocationTopright.fromJson(Map<String, dynamic> json) => QrcodereaderDataCodesItemLocationTopright(
+      x: json['x'],
+      y: json['y'],
+    );
+}
+
+class QrcodereaderDataCodesItemLocationBottomleft {
+  num? x;
+  num? y;
+
+  QrcodereaderDataCodesItemLocationBottomleft({
+    this.x,
+    this.y,
+  });
+
+  factory QrcodereaderDataCodesItemLocationBottomleft.fromJson(Map<String, dynamic> json) => QrcodereaderDataCodesItemLocationBottomleft(
+      x: json['x'],
+      y: json['y'],
+    );
+}
+
+class QrcodereaderDataCodesItemLocationBottomright {
+  num? x;
+  num? y;
+
+  QrcodereaderDataCodesItemLocationBottomright({
+    this.x,
+    this.y,
+  });
+
+  factory QrcodereaderDataCodesItemLocationBottomright.fromJson(Map<String, dynamic> json) => QrcodereaderDataCodesItemLocationBottomright(
       x: json['x'],
       y: json['y'],
     );
