@@ -10,7 +10,7 @@ module APIVerve
     #
     # @example Basic usage
     #   client = APIVerve::Qrcodereader::Client.new(api_key: "your_api_key")
-    #   response = client.execute({ image: "https://upload.wikimedia.org/wikipedia/commons/d/d7/Commons_QR_code.png" })
+    #   response = client.execute({ image: "https://raw.githubusercontent.com/zxing/zxing/master/core/src/test/resources/blackbox/qrcode-1/1.png" })
     #   puts response
     #
     # @see https://apiverve.com/marketplace/qrcodereader?utm_source=ruby&utm_medium=referral&utm_content=readme
