@@ -37,6 +37,33 @@ namespace APIVerve.API.QRCodeReader
 
         [JsonProperty("location")]
         public Location Location { get; set; }
+
+        [JsonProperty("payloadType")]
+        public string PayloadType { get; set; }
+
+        [JsonProperty("parsed")]
+        public object Parsed { get; set; }
+
+        [JsonProperty("codeCount")]
+        public long? CodeCount { get; set; }
+
+        [JsonProperty("codes")]
+        public Code[] Codes { get; set; }
+    }
+
+    public partial class Code
+    {
+        [JsonProperty("text")]
+        public string Text { get; set; }
+
+        [JsonProperty("location")]
+        public Location Location { get; set; }
+
+        [JsonProperty("payloadType")]
+        public string PayloadType { get; set; }
+
+        [JsonProperty("parsed")]
+        public object Parsed { get; set; }
     }
 
     public partial class Location
