@@ -31,7 +31,7 @@ The QR Code Reader API provides a simple, reliable way to integrate qr code read
 async function callQRCodeReaderAPI() {
     try {
         const requestBody = {
-    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Commons_QR_code.png"
+    "image": "https://raw.githubusercontent.com/zxing/zxing/master/core/src/test/resources/blackbox/qrcode-1/1.png"
 };
 
         const response = await fetch('https://api.apiverve.com/v1/qrcodereader', {
@@ -215,25 +215,53 @@ A real response from the QR Code Reader API:
   "status": "ok",
   "error": null,
   "data": {
-    "text": "'Twas brillig",
+    "text": "MEBKM:URL:http\\://en.wikipedia.org/wiki/Main_Page;;",
     "location": {
       "topLeft": {
-        "x": 9.927694968294492,
-        "y": 9.927694968294492
+        "x": 177.3193597934474,
+        "y": 136.7505501895766
       },
       "topRight": {
-        "x": 215.24999999999997,
-        "y": 9.749999999999996
+        "x": 448.1679366259464,
+        "y": 141.51963536741036
       },
       "bottomLeft": {
-        "x": 9.749999999999996,
-        "y": 215.24999999999997
+        "x": 154.23652635814304,
+        "y": 397.91435038456353
       },
       "bottomRight": {
-        "x": 216.14779062994094,
-        "y": 216.14779062994094
+        "x": 467.51014796868805,
+        "y": 398.5768252349065
       }
-    }
+    },
+    "payloadType": "text",
+    "parsed": null,
+    "codeCount": 1,
+    "codes": [
+      {
+        "text": "MEBKM:URL:http\\://en.wikipedia.org/wiki/Main_Page;;",
+        "location": {
+          "topLeft": {
+            "x": 177.3193597934474,
+            "y": 136.7505501895766
+          },
+          "topRight": {
+            "x": 448.1679366259464,
+            "y": 141.51963536741036
+          },
+          "bottomLeft": {
+            "x": 154.23652635814304,
+            "y": 397.91435038456353
+          },
+          "bottomRight": {
+            "x": 467.51014796868805,
+            "y": 398.5768252349065
+          }
+        },
+        "payloadType": "text",
+        "parsed": null
+      }
+    ]
   }
 }
 ```

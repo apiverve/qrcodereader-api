@@ -15,7 +15,7 @@ async function callQRCodeReaderAPI() {
   try {
     // Request body
     const requestBody &#x3D; {
-    &quot;image&quot;: &quot;https://upload.wikimedia.org/wikipedia/commons/d/d7/Commons_QR_code.png&quot;
+    &quot;image&quot;: &quot;https://raw.githubusercontent.com/zxing/zxing/master/core/src/test/resources/blackbox/qrcode-1/1.png&quot;
 };
 
     const response = await fetch(API_URL, {

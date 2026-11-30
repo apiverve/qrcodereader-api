@@ -19,7 +19,7 @@ def call_qrcodereader_api():
     try:
         # Request body
         request_body &#x3D; {
-    &#x27;image&#x27;: &#x27;https://upload.wikimedia.org/wikipedia/commons/d/d7/Commons_QR_code.png&#x27;
+    &#x27;image&#x27;: &#x27;https://raw.githubusercontent.com/zxing/zxing/master/core/src/test/resources/blackbox/qrcode-1/1.png&#x27;
 }
 
         headers = {

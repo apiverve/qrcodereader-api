@@ -14,7 +14,7 @@ public class BasicExample {
         try {
             // Request body
             Map&lt;String, Object&gt; parameters &#x3D; new HashMap&lt;&gt;();
-        parameters.put(&quot;image&quot;, &quot;https://upload.wikimedia.org/wikipedia/commons/d/d7/Commons_QR_code.png&quot;);
+        parameters.put(&quot;image&quot;, &quot;https://raw.githubusercontent.com/zxing/zxing/master/core/src/test/resources/blackbox/qrcode-1/1.png&quot;);
 
             // Execute the API request
             APIResponse response = client.execute(parameters);
